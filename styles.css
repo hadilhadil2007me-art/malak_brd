@@ -1,0 +1,229 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh; /* Exact viewport height for mobile devices */
+    background: #080812; /* Deep dark space background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #e2e8f0;
+    position: relative;
+    padding: 20px;
+}
+
+/* Background animated orbs for true Glassmorphism */
+.blob {
+    position: absolute;
+    filter: blur(80px);
+    border-radius: 50%;
+    z-index: 1;
+    animation: move 20s infinite alternate;
+    opacity: 0.6;
+}
+
+.blob-1 {
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 0, 127, 0.7); /* Vibrant Pink */
+    top: -50px;
+    left: -50px;
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    width: 250px;
+    height: 250px;
+    background: rgba(121, 40, 202, 0.7); /* Deep Purple */
+    bottom: -50px;
+    right: -50px;
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    width: 350px;
+    height: 350px;
+    background: rgba(0, 179, 255, 0.5); /* Glowing Blue */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -10s;
+}
+
+@keyframes move {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(50px, 100px) scale(1.2); }
+    100% { transform: translate(-100px, -50px) scale(0.9); }
+}
+
+/* Stunning Glassmorphism Card perfectly fitted for mobile */
+.glass-card {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 380px; /* Looks identical to a native mobile component */
+    background: rgba(255, 255, 255, 0.05); /* Premium low opacity white */
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px); /* iOS support */
+    
+    /* Top and left inner white borders for light reflection illusion */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    
+    border-radius: 30px;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    padding: 50px 30px;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Subtle shine animation passing over the glass */
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-20deg);
+    animation: shine 8s infinite;
+    pointer-events: none; /* Prevents bugs with clicks */
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    20% { left: 200%; }
+    100% { left: 200%; }
+}
+
+/* Intro State */
+.intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.intro.fade-out {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+    pointer-events: none;
+    position: absolute; /* Ensures it doesn't leave ghost height */
+}
+
+.intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.intro p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+}
+
+/* Crystal Glass Button */
+.glass-btn {
+    margin-top: 25px;
+    padding: 16px 40px;
+    background: rgba(255, 255, 255, 0.08); /* Darker than background for contrast */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.glass-btn:active {
+    transform: scale(0.96);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Added Desktop hover effect */
+@media (hover: hover) {
+    .glass-btn:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+}
+
+/* Opened Content State */
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease 0.1s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s; /* Beautiful spring curve */
+}
+
+.content.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Typography styles for content */
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 8vw, 36px);
+    color: #fff;
+    line-height: 1.3;
+    /* Soft gradient text for premium feel */
+    background: linear-gradient(135deg, #ffffff, #fbcfe8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 5px;
+}
+
+.title span {
+    -webkit-text-fill-color: initial; /* Unmask the emoji */
+}
+
+.divider {
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    margin: 5px auto;
+}
+
+.message {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.85); /* Legible muted white */
+    font-weight: 300;
+}
+
+.signature {
+    margin-top: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #fbcfe8; /* Soft pink signature */
+    font-style: italic;
+    font-weight: 600;
+}
